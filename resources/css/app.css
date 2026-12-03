@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.jsx';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.hatched-number {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #18181b 0px,
+        #18181b 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes portraitReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes heroNameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) scale(0.94);
+        letter-spacing: 0.05em;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+        letter-spacing: -0.025em;
+    }
+}
+
+@keyframes hatchedSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeUpSoft {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes slideProgress {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.animate-slide-progress {
+    animation: slideProgress 6s linear forwards;
+}
+
+.animate-portrait {
+    animation: portraitReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-name {
+    animation: heroNameReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hatched {
+    animation: hatchedSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up {
+    animation: fadeUpSoft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+    animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root {
+    --canvas-base: #eef2f7;
+    --glass-surface: rgba(255, 255, 255, 0.58);
+    --glass-elevated: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --glass-border-outer: rgba(15, 23, 42, 0.06);
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --accent-cobalt: #2563eb;
+}
+
+.liquid-canvas {
+    background-color: var(--canvas-base);
+    background-image:
+        radial-gradient(at 12% 14%, rgba(191, 219, 254, 0.65) 0px, transparent 50%),
+        radial-gradient(at 86% 18%, rgba(209, 250, 229, 0.45) 0px, transparent 48%),
+        radial-gradient(at 72% 84%, rgba(224, 231, 255, 0.55) 0px, transparent 52%),
+        radial-gradient(at 18% 82%, rgba(241, 245, 249, 0.8) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+.glass-panel {
+    background: var(--glass-surface);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+        0 10px 30px -12px rgba(15, 23, 42, 0.08),
+        0 0 0 1px var(--glass-border-outer);
+}
+
+.glass-elevated {
+    background: var(--glass-elevated);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+        0 20px 44px -16px rgba(15, 23, 42, 0.14),
+        0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.glass-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(37, 99, 235, 0.55);
+    box-shadow:
+        inset 0 1px 2px rgba(15, 23, 42, 0.03),
+        0 0 0 3px rgba(37, 99, 235, 0.14);
+}

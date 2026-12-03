@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bilik Suara Digital — E-Voting Ketua OSIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+        }
+
+        .font-display {
+            font-family: 'Barlow Condensed', system-ui, sans-serif;
+        }
+
+        /* Efek garis diagonal (hatched) pada nomor urut seperti referensi */
+        .hatched-number {
+            background-image: repeating-linear-gradient(-45deg,
+                    #18181b 0px,
+                    #18181b 2px,
+                    transparent 2px,
+                    transparent 6px);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Animasi halus saat ganti kandidat */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-candidate {
+            animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-white text-zinc-900 antialiased selection:bg-red-600 selection:text-white">
+    <div
+        class="relative mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between overflow-hidden px-6 py-6 sm:px-10 sm:py-8">
+
+        <!-- TOP BAR -->
+        <header class="relative z-30 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E11D2E] text-center text-[11px] font-extrabold leading-tight tracking-tight text-white shadow-sm">
+                    E-VOTE<br />OSIS
+                </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
+                    <span class="font-bold text-zinc-900">Pemilihan Ketua OSIS 2026</span>
+                    <span class="text-zinc-400">•</span>
+                    <span id="header-kelas" class="text-zinc-500">Calon Ketua — XII RPL 1</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm">
+                <div class="hidden md:flex items-center gap-2 text-zinc-600">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    <span>Pemilih: <strong class="text-zinc-900">Budi Santoso</strong> (XI RPL 2)</span>
+                </div>
+
+                <!-- Switcher Kandidat -->
+                <div class="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 p-1">
+                    <button onclick="selectCandidate(0)" data-tab="0"
+                        class="tab-btn rounded-full px-3 py-1 text-xs font-bold transition">01</button>
+                    <button onclick="selectCandidate(1)" data-tab="1"
+                        class="tab-btn rounded-full px-3 py-1 text-xs font-bold transition">02</button>
+                    <button onclick="selectCandidate(2)" data-tab="2"
+                        class="tab-btn rounded-full px-3 py-1 text-xs font-bold transition">03</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN HERO SECTION -->
+        <main class="relative my-6 flex flex-1 flex-col justify-center">
+
+            <!-- ROW ATAS: VISI (KIRI) & NOMOR URUT HATCHED (KANAN) -->
+            <div class="relative z-20 flex items-start justify-between gap-6">
+                <!-- Visi Quote -->
+                <div class="max-w-xs sm:max-w-sm pt-2">
+                    <div class="text-2xl font-black leading-none text-zinc-900">“</div>
+                    <p id="candidate-visi"
+                        class="mt-1 text-sm sm:text-base font-extrabold uppercase leading-snug tracking-tight text-zinc-900">
+                        MEMBANGUN OSIS YANG INOVATIF, KOLABORATIF, DAN BERPRESTASI BAGI SELURUH SISWA.
+                    </p>
+                    <p id="candidate-quote-author" class="mt-3 text-xs font-medium text-zinc-400">
+                        Naufal Pratama — XII RPL 1
+                    </p>
+                </div>
+
+                <!-- Nomor Urut Besar Bergaris -->
+                <div class="select-none text-right">
+                    <span id="candidate-number"
+                        class="font-display hatched-number block text-[96px] sm:text-[136px] lg:text-[160px] font-black leading-[0.82] tracking-tighter">
+                        01
+                    </span>
+                </div>
+            </div>
+
+            <!-- CENTERPIECE: NAMA BESAR DI BELAKANG + FOTO KANDIDAT DI TENGAH -->
+            <div class="relative -mt-6 sm:-mt-12 flex min-h-[320px] sm:min-h-[420px] items-center justify-center">
+                <!-- LAYER BELAKANG: Nama Kandidat Raksasa -->
+                <div
+                    class="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 select-none overflow-hidden text-center">
+                    <h1 id="candidate-bg-name"
+                        class="font-display whitespace-nowrap text-[18vw] sm:text-[15vw] lg:text-[190px] font-black uppercase leading-[0.85] tracking-tight text-[#E11D2E]">
+                        NAUFAL PRATAMA
+                    </h1>
+                </div>
+
+                <!-- LAYER TENGAH/DEPAN: Foto Kandidat (Transparent Cutout Style) -->
+                <div id="candidate-photo-wrap" class="animate-candidate relative z-10 flex items-end justify-center">
+                    <!-- SVG Ilustrasi Portrait Cutout (ganti dengan <img src="/uploads/kandidat/..." class="h-[340px] sm:h-[440px] object-contain drop-shadow-2xl"> di Laravel) -->
+                    <div id="candidate-photo" class="flex items-end justify-center"></div>
+                </div>
+            </div>
+
+            <!-- ROW BAWAH: KARTU MISI (KIRI) & KARTU AKSI PILIH (KANAN) -->
+            <div class="relative z-20 -mt-8 sm:-mt-16 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <!-- Kartu Kiri: Misi Kandidat -->
+                <div
+                    class="w-full sm:w-[300px] rounded-xl border border-zinc-200 bg-white/95 p-4 shadow-lg backdrop-blur-sm">
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#E11D2E]">
+                            Misi Unggulan
+                        </span>
+                        <button onclick="openMisiModal()"
+                            class="text-xs font-semibold text-zinc-500 hover:text-zinc-900 underline underline-offset-2">
+                            Detail Misi
+                        </button>
+                    </div>
+                    <ul id="candidate-misi-preview" class="mt-2.5 space-y-1.5 text-xs text-zinc-600">
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D2E]"></span>
+                            <span>Digitalisasi aspirasi siswa berbasis web.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D2E]"></span>
+                            <span>Kolaborasi event antar ekstrakurikuler.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navigasi Cepat Tengah (Mobile & Desktop) -->
+                <div class="hidden lg:flex items-center gap-3 pb-2">
+                    <button onclick="prevCandidate()"
+                        class="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition hover:border-zinc-900 hover:text-zinc-900"
+                        title="Kandidat Sebelumnya">
+                        ←
+                    </button>
+                    <span id="indicator-text" class="text-xs font-bold tracking-widest text-zinc-500">01 / 03</span>
+                    <button onclick="nextCandidate()"
+                        class="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition hover:border-zinc-900 hover:text-zinc-900"
+                        title="Kandidat Berikutnya">
+                        →
+                    </button>
+                </div>
+
+                <!-- Kartu Kanan (Hitam seperti referensi NEXT GAME): Aksi Pilih Kandidat -->
+                <div class="w-full sm:w-[320px] rounded-xl bg-[#111111] p-4 text-white shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="rounded-full bg-[#E11D2E] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                            BILIK SUARA
+                        </span>
+                        <span class="text-[11px] font-medium text-zinc-400">1 Siswa = 1 Suara</span>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between">
+                        <div>
+                            <p id="card-name" class="text-sm font-bold text-white">Naufal Pratama</p>
+                            <p id="card-meta" class="text-xs text-zinc-400">Kandidat No. 01 • XII RPL 1</p>
+                        </div>
+                        <button onclick="openVoteModal()"
+                            class="rounded-lg bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-zinc-900 transition hover:bg-[#E11D2E] hover:text-white active:scale-95">
+                            Pilih
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL KONFIRMASI PILIH -->
+    <div id="vote-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-center gap-3">
+                <div
+                    class="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-[#E11D2E] font-extrabold">
+                    !
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-zinc-900">Konfirmasi Pilihan</h3>
+                    <p class="text-xs text-zinc-500">Pastikan pilihan Anda sudah tepat.</p>
+                </div>
+            </div>
+
+            <p id="vote-modal-text" class="mt-4 rounded-xl bg-zinc-50 p-4 text-sm text-zinc-700">
+                Apakah Anda yakin memilih <strong>Kandidat No. 01 (Naufal Pratama)</strong>? Pilihan tidak dapat diubah
+                setelah dikirim.
+            </p>
+
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button onclick="closeVoteModal()"
+                    class="rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">
+                    Batal
+                </button>
+                <button onclick="submitVote()"
+                    class="rounded-xl bg-[#E11D2E] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-red-700">
+                    Ya, Saya Yakin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL MISI -->
+    <div id="misi-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="misi-modal-title" class="text-lg font-extrabold text-zinc-900">Misi Kandidat No. 01</h3>
+                <button onclick="closeMisiModal()"
+                    class="text-zinc-400 hover:text-zinc-900 text-xl leading-none">&times;</button>
+            </div>
+            <ul id="misi-modal-list" class="mt-4 space-y-2.5 text-sm text-zinc-700"></ul>
+            <div class="mt-6 text-right">
+                <button onclick="closeMisiModal()"
+                    class="rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helper SVG portrait cutout transparan untuk simulasi (di Laravel diganti <img> foto kandidat PNG/WebP transparan)
+        function createPortraitSvg(shirtColor, accentColor, hairColor) {
+            return `
+                <svg viewBox="0 0 280 360" class="h-[310px] sm:h-[390px] lg:h-[420px] w-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Leher & Badan -->
+                    <path d="M114 132H166V170H114V132Z" fill="#E5B89B"/>
+                    <path d="M52 215C52 178 86 158 140 158C194 158 228 178 228 215L242 360H38L52 215Z" fill="${shirtColor}"/>
+                    <!-- Detail Kerah / Jas OSIS -->
+                    <path d="M114 158L140 218L166 158" fill="#FFFFFF"/>
+                    <path d="M134 172L140 245L146 172Z" fill="${accentColor}"/>
+                    <!-- Garis Bahu -->
+                    <path d="M96 164L122 252L82 252L76 184Z" fill="#18181B" fill-opacity="0.14"/>
+                    <path d="M184 164L158 252L198 252L204 184Z" fill="#18181B" fill-opacity="0.14"/>
+                    <!-- Kepala -->
+                    <ellipse cx="140" cy="96" rx="44" ry="54" fill="#F0C6AA"/>
+                    <!-- Telinga -->
+                    <ellipse cx="94" cy="98" rx="7" ry="12" fill="#E5B89B"/>
+                    <ellipse cx="186" cy="98" rx="7" ry="12" fill="#E5B89B"/>
+                    <!-- Rambut -->
+                    <path d="M93 84C93 48 114 32 142 32C171 32 189 50 187 84C178 66 162 60 140 60C118 60 103 68 93 84Z" fill="${hairColor}"/>
+                    <!-- Alis & Mata -->
+                    <path d="M112 82C118 79 125 79 130 82" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M150 82C155 79 162 79 168 82" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="121" cy="94" r="4" fill="#18181B"/>
+                    <circle cx="159" cy="94" r="4" fill="#18181B"/>
+                    <!-- Hidung & Senyum -->
+                    <path d="M140 94V110L135 113" stroke="#C99678" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M126 125C134 132 146 132 154 125" stroke="#9A5B47" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+
+        const candidates = [
+            {
+                nomor: '01',
+                nama: 'Naufal Pratama',
+                kelas: 'XII RPL 1',
+                visi: 'MEMBANGUN OSIS YANG INOVATIF, KOLABORATIF, DAN BERPRESTASI BAGI SELURUH SISWA.',
+                misi: [
+                    'Digitalisasi sistem aspirasi dan pengaduan siswa berbasis web.',
+                    'Mengadakan kolaborasi event rutin antar ekstrakurikuler.',
+                    'Meningkatkan transparansi program kerja dan anggaran OSIS.'
+                ],
+                photo: createPortraitSvg('#F59E0B', '#E11D2E', '#1F2937')
+            },
+            {
+                nomor: '02',
+                nama: 'Alya Kusuma',
+                kelas: 'XII TKJ 2',
+                visi: 'MEWUJUDKAN LINGKUNGAN SEKOLAH YANG KREATIF, INKLUSIF, DAN BERDAYA SAING DIGITAL.',
+                misi: [
+                    'Membentuk klub literasi digital dan pelatihan teknologi untuk siswa.',
+                    'Mengoptimalkan media sosial sekolah sebagai wadah karya siswa.',
+                    'Memperkuat program peduli lingkungan dan kebersihan kelas.'
+                ],
+                photo: createPortraitSvg('#2563EB', '#E11D2E', '#292524')
+            },
+            {
+                nomor: '03',
+                nama: 'Raka Wijaya',
+                kelas: 'XI RPL 1',
+                visi: 'MENJADIKAN OSIS SEBAGAI WADAH ASPIRASI AKTIF UNTUK PRESTASI AKADEMIK & NON-AKADEMIK.',
+                misi: [
+                    'Menyelenggarakan pekan olahraga dan seni antar kelas setiap semester.',
+                    'Memfasilitasi bimbingan persiapan lomba tingkat kota hingga nasional.',
+                    'Membangun budaya disiplin dan solidaritas antar angkatan.'
+                ],
+                photo: createPortraitSvg('#10B981', '#111827', '#18181B')
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function renderCandidate() {
+            const c = candidates[currentIndex];
+
+            document.getElementById('header-kelas').textContent = `Calon Ketua — ${c.kelas}`;
+            document.getElementById('candidate-visi').textContent = c.visi;
+            document.getElementById('candidate-quote-author').textContent = `${c.nama} — ${c.kelas}`;
+            document.getElementById('candidate-number').textContent = c.nomor;
+            document.getElementById('candidate-bg-name').textContent = c.nama.toUpperCase();
+            document.getElementById('card-name').textContent = c.nama;
+            document.getElementById('card-meta').textContent = `Kandidat No. ${c.nomor} • ${c.kelas}`;
+            document.getElementById('indicator-text').textContent = `${c.nomor} / 0${candidates.length}`;
+
+            // Re-trigger animasi foto
+            const photoWrap = document.getElementById('candidate-photo-wrap');
+            photoWrap.classList.remove('animate-candidate');
+            void photoWrap.offsetWidth;
+            photoWrap.classList.add('animate-candidate');
+            document.getElementById('candidate-photo').innerHTML = c.photo;
+
+            // Preview 2 misi pertama
+            document.getElementById('candidate-misi-preview').innerHTML = c.misi
+                .slice(0, 2)
+                .map(item => `
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D2E]"></span>
+                        <span>${item}</span>
+                    </li>
+                `)
+                .join('');
+
+            // Update tab aktif
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                if (idx === currentIndex) {
+                    btn.className = 'tab-btn rounded-full bg-[#E11D2E] px-3 py-1 text-xs font-bold text-white transition';
+                } else {
+                    btn.className = 'tab-btn rounded-full px-3 py-1 text-xs font-bold text-zinc-600 hover:text-zinc-900 transition';
+                }
+            });
+        }
+
+        function selectCandidate(index) {
+            currentIndex = index;
+            renderCandidate();
+        }
+
+        function prevCandidate() {
+            currentIndex = (currentIndex - 1 + candidates.length) % candidates.length;
+            renderCandidate();
+        }
+
+        function nextCandidate() {
+            currentIndex = (currentIndex + 1) % candidates.length;
+            renderCandidate();
+        }
+
+        function openVoteModal() {
+            const c = candidates[currentIndex];
+            document.getElementById('vote-modal-text').innerHTML =
+                `Apakah Anda yakin memilih <strong>Kandidat No. ${c.nomor} (${c.nama})</strong>? Pilihan tidak dapat diubah setelah dikirim.`;
+            const modal = document.getElementById('vote-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVoteModal() {
+            const modal = document.getElementById('vote-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitVote() {
+            const c = candidates[currentIndex];
+            closeVoteModal();
+            alert(`Suara untuk Kandidat No. ${c.nomor} (${c.nama}) berhasil dicatat! (Simulasi Prototype)`);
+        }
+
+        function openMisiModal() {
+            const c = candidates[currentIndex];
+            document.getElementById('misi-modal-title').textContent = `Misi Kandidat No. ${c.nomor} — ${c.nama}`;
+            document.getElementById('misi-modal-list').innerHTML = c.misi
+                .map((m, i) => `
+                    <li class="flex items-start gap-2.5">
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-[#E11D2E]">${i + 1}</span>
+                        <span>${m}</span>
+                    </li>
+                `)
+                .join('');
+            const modal = document.getElementById('misi-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMisiModal() {
+            const modal = document.getElementById('misi-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Inisialisasi awal
+        renderCandidate();
+    </script>
+</body>
+
+</html>
